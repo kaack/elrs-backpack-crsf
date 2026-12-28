@@ -28,7 +28,8 @@ jobs:
           key: ${{ runner.os }}-pio-${{ hashFiles('firmware/platformio.ini') }}
 
       - name: Install PlatformIO
-        run: pip install platformio
+        # intelhex is needed by esptool to build the ESP32-C3 bootloader
+        run: pip install platformio intelhex
 
       - name: Build firmware
         working-directory: firmware
