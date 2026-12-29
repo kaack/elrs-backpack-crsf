@@ -2,7 +2,7 @@
 
 | | |
 | :--- | :--- |
-| **Status** | Proposal. Code ready on a fork branch, hardware testing in progress |
+| **Status** | Proposal. Code ready on a fork branch; hardware verified on RadioMaster TX16S Mk2 |
 | **Branch** | [`kaack/ExpressLRS` `feat/tx-backpack-crsf-connector`](https://github.com/kaack/ExpressLRS/tree/feat/tx-backpack-crsf-connector) |
 | **Test kit** | [Test backpack firmware](firmware/) and [handset Lua script](lua/BpCrsfTest.lua) in this repo |
 | **Base** | `master` (`4.2.0-RC1`) |
@@ -219,12 +219,13 @@ The full `native` and `native-asan` suites pass (262 tests).
 
 **Builds:** `Unified_ESP32_2400_TX_via_UART`, `Unified_ESP32S3_2400_TX_via_UART`, `Unified_ESP32_LR1121_TX_via_UART`, `Unified_ESP32C3_2400_TX_via_UART`, `Unified_ESP8285_2400_TX_via_UART`, `Unified_ESP32_2400_TX_via_ETX`, `Unified_ESP32_2400_RX_via_UART`.
 
-**Hardware:** RadioMaster TX16S Mk2 and Boxer (internal ESP32 TX, backpack at 460800 baud). *Results to be added after testing:*
+**Hardware:** verified on a **RadioMaster TX16S Mk2** (internal ESP32 TX, backpack at 460800 baud):
 
-- [ ] `ExpressLRS.lua` works, and the backpack version is shown (MSP path)
-- [ ] Lua to backpack CRSF exchange works with Backpack On
-- [ ] Backpack Off stops the exchange, and nothing else changes
-- [ ] Bound to a 4.x receiver: sticks, switches and telemetry normal while Lua talks to the backpack
+- [x] `ExpressLRS.lua` works, and the backpack version is shown (MSP path)
+- [x] Lua to backpack CRSF exchange works with Backpack On
+- [x] Backpack Off stops the exchange cleanly; turning Backpack back On recovers the link without a reboot
+- [x] Bound to a 4.x receiver (Betaflight 2026.12.2 `ELRSV4` SPI whoop): live hover with sticks, switches, and telemetry normal while Lua actively talks to the backpack
+- [x] ELRS UID sync to the backpack works as before
 
 ## 11. Rollout and risk
 
